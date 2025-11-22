@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3 uid="uid://bc5yjn7kqka0q"]
+
+[ext_resource type="Script" uid="uid://cwsj86heivwd2" path="res://scripts/ui/pause_menu.gd" id="1_6tw0m"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6tw0m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 500.0
+offset_top = 250.0
+offset_right = 577.0
+offset_bottom = 343.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pausa" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Regresar"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Salir"

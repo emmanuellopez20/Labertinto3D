@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://blhovac61et4w"]
+
+[ext_resource type="Script" uid="uid://brbd1vqjv27g3" path="res://scripts/ui/game_ui.gd" id="1_gwk6t"]
+
+[node name="GameUi" type="CanvasLayer"]
+script = ExtResource("1_gwk6t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollectiblesLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="LivesLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2

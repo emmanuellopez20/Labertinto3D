@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3 uid="uid://skx48oo3pvvk"]
+
+[ext_resource type="Script" uid="uid://5ohd14bnn85m" path="res://scripts/ui/victory_screen.gd" id="1_e7bnc"]
+
+[node name="VictoryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e7bnc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 250.0
+offset_right = 647.0
+offset_bottom = 397.0
+
+[node name="Victoria" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Victoria"
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Intentar de nuevo"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Salir"
+
+[node name="CountDownLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2

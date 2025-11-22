@@ -1,0 +1,68 @@
+[gd_scene load_steps=16 format=3 uid="uid://do5peinpp3080"]
+
+[ext_resource type="Script" uid="uid://csvh6k8hrrwil" path="res://scripts/maze/maze_generator.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dto2nbr7gqf2m" path="res://scenes/player.tscn" id="1_tefeu"]
+[ext_resource type="Script" uid="uid://cygasm27fxc35" path="res://scripts/game/game_manager.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://bw1q8fksn5lfd" path="res://scripts/game/score_manager.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://oxehmdxoynwy" path="res://scripts/audio/audio_manager.gd" id="6_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://6kc053u3sob6" path="res://scenes/Enemy.tscn" id="6_o6xl0"]
+[ext_resource type="Script" uid="uid://c1fjqxbiinyb7" path="res://scripts/game/lives_manager.gd" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://blhovac61et4w" path="res://scenes/ui/game_ui.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://cxni5qm5s3huy" path="res://scripts/maze/maze_setup.gd" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://bospv2bdpsyqi" path="res://scenes/collectible.tscn" id="9_85g3d"]
+[ext_resource type="Script" uid="uid://1ype2pacj078" path="res://scripts/player/view.gd" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://skx48oo3pvvk" path="res://scenes/ui/Victory_Screen.tscn" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://mp8u5km6jky3" path="res://scenes/ui/game_over.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bc5yjn7kqka0q" path="res://scenes/ui/pause_menu.tscn" id="13_trceg"]
+
+[sub_resource type="Environment" id="Environment_a8y0u"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Player" parent="." node_paths=PackedStringArray("view") instance=ExtResource("1_tefeu")]
+view = NodePath("../View")
+
+[node name="MazeGenerator" type="Node3D" parent="."]
+script = ExtResource("1_o5qli")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("4_jyhfs")
+
+[node name="ScoreManager" type="Node" parent="."]
+script = ExtResource("5_tbgi4")
+
+[node name="LivesManager" type="Node" parent="."]
+script = ExtResource("6_tefeu")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("6_a8y0u")
+
+[node name="GameUi" parent="." instance=ExtResource("7_o6xl0")]
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("8_tipki")
+collectible_scene = ExtResource("9_85g3d")
+total_collectibles = 15
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("6_o6xl0")]
+
+[node name="Collectibles" type="Node3D" parent="."]
+
+[node name="Collectible" parent="Collectibles" instance=ExtResource("9_85g3d")]
+
+[node name="View" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("10_choun")
+target = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="View"]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("11_ya4ey")]
+
+[node name="GameOver" parent="." instance=ExtResource("12_eb6dy")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_trceg")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a8y0u")
